@@ -1,53 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.sumsub.sns.core.widget.SNSBottomSheetView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_height="match_parent"
     android:layout_width="match_parent"
-    android:id="@+id/sns_bottom_sheet"
-    >
+    android:layout_height="match_parent">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/sns_toolbar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sns_margin_medium"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/sns_ic_close" />
 
-        <com.sumsub.sns.core.widget.SNSToolbarView
-            android:id="@+id/sns_toolbar"
-            android:layout_width="0dp"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/sns_editor_layout"
+        style="@style/Widget.SNSSearchInputLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sns_margin_medium"
+        android:layout_marginEnd="@dimen/sns_margin_medium"
+        app:boxBackgroundColor="@color/sns_fieldBackground"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/sns_toolbar">
+
+        <com.google.android.material.textfield.TextInputEditText
+            style="@style/Widget.SNSTextEdit"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/sns_margin_medium"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:inputType="text" />
 
-        <com.sumsub.sns.core.widget.SNSTextInputLayout
-            android:id="@+id/sns_editor_layout"
-            style="@style/Widget.SNSSearchInputLayout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/sns_margin_medium"
-            android:layout_marginEnd="@dimen/sns_margin_medium"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/sns_toolbar">
+    </com.google.android.material.textfield.TextInputLayout>
 
-            <com.sumsub.sns.core.widget.SNSTextInputEditText
-                style="@style/Widget.SNSTextEdit"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="text" />
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/sns_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/sns_margin_medium"
+        android:layout_marginBottom="@dimen/sns_margin_large"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/sns_editor_layout" />
 
-        </com.sumsub.sns.core.widget.SNSTextInputLayout>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/sns_list"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginTop="@dimen/sns_margin_medium"
-            android:layout_marginBottom="@dimen/sns_margin_large"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/sns_editor_layout" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</com.sumsub.sns.core.widget.SNSBottomSheetView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -374,6 +374,15 @@ class MainFragment : BaseFragment(R.layout.fragment_main) {
                 is SNSEvent.SNSEventStepCompleted -> {
                     Timber.d("onEvent: step completed")
                 }
+                is SNSEvent.VideoIdentCallStarted -> {
+                    Timber.d("onEvent: video ident call started")
+                }
+                is SNSEvent.VideoIdentModeratorJoined -> {
+                    Timber.d("onEvent: video ident moderator joined")
+                }
+                is SNSEvent.VideoIdentCompleted -> {
+                    Timber.d("onEvent: video ident completed")
+                }
                 else -> {
                     Timber.d("onEvent: event=$event")
                 }

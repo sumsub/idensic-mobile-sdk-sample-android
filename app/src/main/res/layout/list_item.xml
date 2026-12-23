@@ -8,10 +8,11 @@
     android:paddingStart="@dimen/sns_margin_medium"
     android:paddingEnd="@dimen/sns_margin_medium">
 
-    <com.sumsub.sns.core.widget.SNSSubtitle2TextView
+    <com.google.android.material.textview.MaterialTextView
         android:id="@android:id/text1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingVertical="@dimen/sns_margin_medium" />
+        android:paddingVertical="@dimen/sns_margin_medium"
+        android:textAppearance="?attr/textAppearanceSubtitle2" />
 
 </androidx.appcompat.widget.LinearLayoutCompat>

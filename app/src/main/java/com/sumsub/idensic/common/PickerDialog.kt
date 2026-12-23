@@ -27,12 +27,13 @@ import androidx.fragment.app.setFragmentResult
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.textfield.TextInputLayout
-import com.sumsub.sns.R
-import com.sumsub.sns.core.widget.SNSToolbarView
+import com.sumsub.idensic.R
+import com.sumsub.sns.R as SnsR
 import kotlinx.parcelize.Parcelize
 import java.text.Collator
 import java.util.Collections
@@ -128,9 +129,9 @@ internal class PickerDialog : BottomSheetDialogFragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(
             if (showSearch) {
-                com.sumsub.idensic.R.layout.sns_picker_dialog
+                R.layout.sns_picker_dialog
             } else {
-                com.sumsub.idensic.R.layout.sns_picker_dialog_no_search
+                R.layout.sns_picker_dialog_no_search
             },
             container,
             false
@@ -141,15 +142,7 @@ internal class PickerDialog : BottomSheetDialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val toolBar = view.findViewById<SNSToolbarView?>(R.id.sns_toolbar)
-        toolBar?.setCloseButtonDrawable(
-            ResourcesCompat.getDrawable(
-                requireContext().resources,
-                R.drawable.sns_ic_close,
-                requireContext().theme
-            )
-        )
-        toolBar?.setOnCloseButtonClickListener {
+        view.findViewById<MaterialToolbar>(R.id.sns_toolbar).setNavigationOnClickListener {
             pickerCallBack?.onDialogClose()
             dismiss()
         }
@@ -158,7 +151,7 @@ internal class PickerDialog : BottomSheetDialogFragment() {
         searchEditLayout?.editText?.hint = "search..."
         searchEditLayout?.startIconDrawable = ResourcesCompat.getDrawable(
             requireContext().resources,
-            R.drawable.sns_ic_search,
+            SnsR.drawable.sns_ic_search,
             requireContext().theme,
         )
 
@@ -194,9 +187,9 @@ internal class PickerDialog : BottomSheetDialogFragment() {
             }
         }
 
-        val color = ContextCompat.getColor(requireContext(), R.color.sns_listSeparator)
+        val color = ContextCompat.getColor(requireContext(), SnsR.color.sns_listSeparator)
         val height = 1.px.toFloat()
-        val marginHorizontal = resources.getDimensionPixelSize(R.dimen.sns_margin_medium).toFloat()
+        val marginHorizontal = resources.getDimensionPixelSize(SnsR.dimen.sns_margin_medium).toFloat()
         recyclerView?.addItemDecoration(
             DividersItemDecoration(
                 marginLeft = marginHorizontal,
